@@ -27,10 +27,10 @@ gesture_definitions = {
     (False, False, False, False, False): "FIST",
     (False, False, True, False, False): "THE BIRD",
     (True, False, False, False, False): "THUMBS",
-    (False, True, True, False, False): "TWO", #Victory check separate
+    (False, True, True, False, False): "TWO",
     (True, False, False, False, True): "ON CALL",
+    (True, True, False, False, False): "FINGER GUNS", #TBA: TRIGONOMETRY
     #TBA: (False, False, True, True, True): "OK"
-    # TBA: (True, True, False, False, False): "TRIGONOMETRY"
 }
 
 options = HandLandmarkerOptions(
