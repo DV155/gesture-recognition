@@ -176,7 +176,6 @@ try:
                     world = np.array([(p.x, p.y, p.z) for p in world_landmarks])
                     smoothed = filters[side](world, time.perf_counter())
                     gesture = classify_gesture(smoothed)
-                    gestures[side] = gesture
                     thundex_spread = distance(smoothed[4], smoothed[8]) * 100   
                     victory_spread = distance(smoothed[8], smoothed[12]) * 100
                     pointing = classify_hand_direction(smoothed)
@@ -198,6 +197,7 @@ try:
 
                     if gesture == "TWO":
                         gesture = "VICTORY" if victory_spread >= 5 else "TWO"
+                    gestures[side] = gesture
 
 
                     for start, end in HAND_CONNECTIONS:
