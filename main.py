@@ -231,6 +231,8 @@ try:
                     left, right = gestures.get("LEFT"), gestures.get("RIGHT")
                     if left and left == right and left != "UNKNOWN":
                         both_gesture = left
+                        if both_gesture == "OPEN PALM":
+                            both_gesture = "ABSOLUTE CINEMA"
                         cv2.putText(frame, f"BOTH: {both_gesture}", (20, 40),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 255), 2)
             else:
