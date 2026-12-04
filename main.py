@@ -33,6 +33,11 @@ gesture_definitions = {
     #TBA: (False, False, True, True, True): "OK"
 }
 
+dual_gesture_definitions = {
+    "OPEN PALM": "ABSOLUTE CINEMA",
+    "FINGER GUNS": "TRIGONOMETRY"
+}
+
 options = HandLandmarkerOptions(
     base_options=BaseOptions(
         model_asset_path=MODEL
@@ -231,8 +236,8 @@ try:
                     left, right = gestures.get("LEFT"), gestures.get("RIGHT")
                     if left and left == right and left != "UNKNOWN":
                         both_gesture = left
-                        if both_gesture == "OPEN PALM":
-                            both_gesture = "ABSOLUTE CINEMA"
+                        if both_gesture in dual_gesture_definitions:
+                            both_gesture = dual_gesture_definitions[both_gesture]
                         cv2.putText(frame, f"BOTH: {both_gesture}", (20, 40),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 255), 2)
             else:
