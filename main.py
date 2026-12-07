@@ -11,7 +11,7 @@ RunningMode = mp.tasks.vision.RunningMode
 
 MODEL = "hand_landmarker.task"
 
-HAND_CONNECTIONS = [
+HAND_CONNECTIONS = [ #Contact gestures?
     (0, 1), (1, 2), (2, 3), (3, 4),
     (0, 5), (5, 6), (6, 7), (7, 8),
     (5, 9), (9, 10), (10, 11), (11, 12),
@@ -29,7 +29,7 @@ gesture_definitions = {
     (True, False, False, False, False): "THUMBS",
     (False, True, True, False, False): "TWO",
     (True, False, False, False, True): "ON CALL",
-    (True, True, False, False, False): "FINGER GUNS", #TBA: TRIGONOMETRY
+    (True, True, False, False, False): "FINGER GUNS",
     #TBA: (False, False, True, True, True): "OK"
 }
 
@@ -103,10 +103,6 @@ def classify_thumb(hand):
 
 def classify_hand_direction(hand, margin=1.5): #second temporary solution
     wrist_knuckle_vector = hand[9, :2] - hand[0, :2]
-    #length_3d = np.linalg.norm(hand[9] - hand[0])
-
-    #if np.linalg.norm(wrist_knucle_vector) < 0.5 * length_3d:
-    #    return "FORWARD"
 
     x_dist, y_dist = wrist_knuckle_vector
     if abs(y_dist) > margin * abs(x_dist):
