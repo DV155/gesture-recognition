@@ -3,13 +3,14 @@ import mediapipe as mp
 import math
 import numpy as np
 import time
+from pathlib import Path
 
 BaseOptions = mp.tasks.BaseOptions
 HandLandmarker = mp.tasks.vision.HandLandmarker
 HandLandmarkerOptions = mp.tasks.vision.HandLandmarkerOptions
 RunningMode = mp.tasks.vision.RunningMode
 
-MODEL = "hand_landmarker.task"
+MODEL = str(Path(__file__).resolve().parent / "hand_landmarker.task")
 
 HAND_CONNECTIONS = [ #Contact gestures?
     (0, 1), (1, 2), (2, 3), (3, 4),
