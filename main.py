@@ -12,7 +12,7 @@ RunningMode = mp.tasks.vision.RunningMode
 
 MODEL = str(Path(__file__).resolve().parent / "hand_landmarker.task")
 
-HAND_CONNECTIONS = [ #Contact gestures?
+HAND_CONNECTIONS = [
     (0, 1), (1, 2), (2, 3), (3, 4),
     (0, 5), (5, 6), (6, 7), (7, 8),
     (5, 9), (9, 10), (10, 11), (11, 12),
@@ -21,7 +21,7 @@ HAND_CONNECTIONS = [ #Contact gestures?
     (0, 17)
 ]
 
-gesture_definitions = {
+gesture_definitions = {  #Contact gestures?
     (True, True, True, True, True): "OPEN PALM",
     (False, True, False, False, True): "DIO HORNS",
     (True, True, False, False, True): "THWIP",
