@@ -22,7 +22,7 @@ HAND_CONNECTIONS = [
 ]
 
 gesture_definitions = {  #Contact gestures?
-    (True, True, True, True, True): "OPEN PALM",
+    (True, True, True, True, True): "PALM",
     (False, True, False, False, True): "DIO HORNS",
     (True, True, False, False, True): "THWIP",
     (False, False, False, False, False): "FIST",
