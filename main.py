@@ -37,7 +37,7 @@ gesture_definitions = {
 }
 
 dual_gesture_definitions = {
-    "OPEN PALM": "ABSOLUTE CINEMA",
+    "PALM": "ABSOLUTE CINEMA",
     "FINGER GUNS": "TRIGONOMETRY"
 }
  # Below is a temporary solution
