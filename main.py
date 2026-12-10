@@ -21,7 +21,9 @@ HAND_CONNECTIONS = [
     (0, 17)
 ]
 
-gesture_definitions = {  #Contact gestures?
+CONTACT_RATIO = 0.35
+
+gesture_definitions = {
     (True, True, True, True, True): "PALM",
     (False, True, False, False, True): "DIO HORNS",
     (True, True, False, False, True): "THWIP",
@@ -38,6 +40,10 @@ dual_gesture_definitions = {
     "OPEN PALM": "ABSOLUTE CINEMA",
     "FINGER GUNS": "TRIGONOMETRY"
 }
+ # Below is a temporary solution
+CONTACT_GESTURES = [ #("NAME", (landmark_a, landmark_b), (thumb, index, middle, ring, pinky))
+    ("OK", (4, 8), (None, None, True, True, True)),        
+ ]
 
 options = HandLandmarkerOptions(
     base_options=BaseOptions(
@@ -136,6 +142,15 @@ def classify_gesture(hand):
         pip_distance = distance(wrist, hand[pip_idx])
 
         extended.append(tip_distance > pip_distance * 1.15)
+
+        hand_size = distance(wrist, hand[9])
+    for name, (a, b), pattern in CONTACT_GESTURES:
+        touching = distance(hand[a], hand[b]) / hand_size < CONTACT_RATIO
+        print(name, round(distance(hand[a], hand[b]) / hand_size, 2), extended)
+        if touching:
+            for p, e in zip(pattern, extended):
+                if p is None or p == e:
+                    return name
 
     extended_tup = tuple(extended)
     return gesture_definitions.get(extended_tup, "UNKNOWN")
