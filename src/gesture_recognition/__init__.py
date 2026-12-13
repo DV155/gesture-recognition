@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from gesture-recognition!")
+from .app import main
+
+
