@@ -146,7 +146,7 @@ def classify_gesture(hand):
         hand_size = distance(wrist, hand[9])
     for name, (a, b), pattern in CONTACT_GESTURES:
         touching = distance(hand[a], hand[b]) / hand_size < CONTACT_RATIO
-        print(name, round(distance(hand[a], hand[b]) / hand_size, 2), extended)
+        #print(name, round(distance(hand[a], hand[b]) / hand_size, 2), extended) - test, no longer needed
         if touching:
             for p, e in zip(pattern, extended):
                 if p is None or p == e:
