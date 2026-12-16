@@ -25,12 +25,14 @@ CONTACT_RATIO = 0.35
 
 gesture_definitions = {
     (True, True, True, True, True): "PALM",
+    (False, False, False, False, False): "FIST",
+        (True, False, False, False, False): "THUMBS",
+    (False, True, True, False, False): "TWO",
+    (False, True, True, True, False): "THREE",
+    (False, True, True, True, True): "FOUR",
     (False, True, False, False, True): "DIO HORNS",
     (True, True, False, False, True): "THWIP",
-    (False, False, False, False, False): "FIST",
     (False, False, True, False, False): "THE BIRD",
-    (True, False, False, False, False): "THUMBS",
-    (False, True, True, False, False): "TWO",
     (True, False, False, False, True): "ON CALL",
     (True, True, False, False, False): "FINGER GUNS",
     #TBA: (False, False, True, True, True): "OK"
