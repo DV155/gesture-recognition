@@ -35,7 +35,6 @@ gesture_definitions = {
     (False, False, True, False, False): "THE BIRD",
     (True, False, False, False, True): "ON CALL",
     (True, True, False, False, False): "FINGER GUNS",
-    #TBA: (False, False, True, True, True): "OK"
 }
 
 dual_gesture_definitions = {
@@ -104,7 +103,7 @@ def classify_thumb(hand):
         return False
     return distance(hand[4], hand[5]) > 0.5 * distance(hand[0], hand[9])
 
-def classify_hand_direction(hand, margin=1.5): #second temporary solution
+def classify_hand_direction(hand, margin=1.5):
     wrist_knuckle_vector = hand[9, :2] - hand[0, :2]
 
     x_dist, y_dist = wrist_knuckle_vector
