@@ -26,7 +26,7 @@ CONTACT_RATIO = 0.35
 gesture_definitions = {
     (True, True, True, True, True): "PALM",
     (False, False, False, False, False): "FIST",
-        (True, False, False, False, False): "THUMBS",
+    (True, False, False, False, False): "THUMBS",
     (False, True, True, False, False): "TWO",
     (False, True, True, True, False): "THREE",
     (False, True, True, True, True): "FOUR",
