@@ -23,13 +23,13 @@ HAND_CONNECTIONS = [
 
 CONTACT_RATIO = 0.35
 
-gesture_definitions = {
+gesture_definitions = { #To Be Fixed: Three/four gestures break the system
     (True, True, True, True, True): "PALM",
     (False, False, False, False, False): "FIST",
     (True, False, False, False, False): "THUMBS",
     (False, True, True, False, False): "TWO",
-    (False, True, True, True, False): "THREE",
-    (False, True, True, True, True): "FOUR",
+    #(False, True, True, True, False): "THREE",
+    # doesnt work (False, True, True, True, True): "FOUR",
     (False, True, False, False, True): "DIO HORNS",
     (True, True, False, False, True): "THWIP",
     (False, False, True, False, False): "THE BIRD",
@@ -209,7 +209,6 @@ def main() -> None:
                         else:
                             facing = "BACK"
                         
-
                         if gesture == "THUMBS":
                             gesture = "THUMBS UP" if points[4][1] < points[2][1] else "THUMBS DOWN"
 
